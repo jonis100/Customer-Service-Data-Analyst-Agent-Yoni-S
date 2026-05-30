@@ -45,7 +45,7 @@ from tools import ALL_TOOLS
 NEBIUS_BASE_URL = "https://api.studio.nebius.com/v1/"
 NEBIUS_API_KEY = os.getenv("NEBIUS_API_KEY", "")
 
-ROUTER_MODEL = os.getenv("ROUTER_MODEL", "meta-llama/Llama-3.3-70B-Instruct")
+ROUTER_MODEL = os.getenv("ROUTER_MODEL", "Qwen/Qwen3-30B-A3B-Instruct-2507")
 AGENT_MODEL = os.getenv("AGENT_MODEL", "meta-llama/Llama-3.3-70B-Instruct")
 
 MAX_ITERATIONS = int(os.getenv("MAX_ITERATIONS", "12"))

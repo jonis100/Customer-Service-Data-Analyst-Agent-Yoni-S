@@ -156,16 +156,16 @@ streamlit run streamlit_app.py
 
 | Role                  | Model                                    | Reason                                                                            |
 | --------------------- | ---------------------------------------- | --------------------------------------------------------------------------------- |
-| **Router**            | `meta-llama/Llama-3.3-70B-Instruct`      | Single-word classification is lightweight; 8B is fast and accurate enough         |
-| **Agent / Generator** | `meta-llama/Meta-Llama-3.1-70B-Instruct` | Multi-step tool chaining and rich summarisation need a larger, more capable model |
+| **Router**            | `Qwen/Qwen3-30B-A3B-Instruct-2507`       | MoE with ~3B active params per token — fast/cheap on the hot path, accurate enough for one-word classification |
+| **Agent / Generator** | `meta-llama/Llama-3.3-70B-Instruct`      | Multi-step tool chaining and rich summarisation need a larger, more capable model |
 
 Using a small model for routing keeps latency and cost low on the hot path, while the heavier model handles complex reasoning.
 
 Override models via environment variables:
 
 ```bash
-export ROUTER_MODEL=meta-llama/Llama-3.3-70B-Instruct
-export AGENT_MODEL=meta-llama/Meta-Llama-3.1-70B-Instruct
+export ROUTER_MODEL=Qwen/Qwen3-30B-A3B-Instruct-2507
+export AGENT_MODEL=meta-llama/Llama-3.3-70B-Instruct
 ```
 
 ### Graph structure
@@ -246,8 +246,8 @@ router          ← classifies: structured | unstructured | out-of-scope
 | Variable          | Default                                  | Description                           |
 | ----------------- | ---------------------------------------- | ------------------------------------- |
 | `NEBIUS_API_KEY`  | _(required)_                             | Nebius Token Factory API key          |
-| `ROUTER_MODEL`    | `meta-llama/Llama-3.3-70B-Instruct`      | Model for query routing               |
-| `AGENT_MODEL`     | `meta-llama/Meta-Llama-3.1-70B-Instruct` | Model for agent reasoning             |
+| `ROUTER_MODEL`    | `Qwen/Qwen3-30B-A3B-Instruct-2507`       | Model for query routing               |
+| `AGENT_MODEL`     | `meta-llama/Llama-3.3-70B-Instruct`      | Model for agent reasoning             |
 | `MAX_ITERATIONS`  | `12`                                     | Hard cap on agent loop iterations     |
 | `DATASET_PATH`    | `data/customer_support.parquet`          | Path to dataset file                  |
 | `CHECKPOINTER_DB` | `memory/checkpoints.db`                  | SQLite DB for conversation state      |
