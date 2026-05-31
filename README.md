@@ -4,13 +4,13 @@ A **LangGraph ReAct agent** that answers questions about the [Bitext Customer Se
 
 ---
 
-## Quick Start (clone → running in < 5 minutes)
+## Quick Start
 
 ### 1. Clone & install
 
 ```bash
-git clone <repo-url>
-cd repo-firstname1-lastname1-firstname2-lastname2
+git clone https://github.com/jonis100/Customer-Service-Data-Analyst-Agent-Yoni-Shieber.git
+cd Customer-Service-Data-Analyst-Agent-Yoni-Shieber
 
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
@@ -154,10 +154,10 @@ streamlit run streamlit_app.py
 
 ### Models (Nebius Token Factory only)
 
-| Role                  | Model                                    | Reason                                                                            |
-| --------------------- | ---------------------------------------- | --------------------------------------------------------------------------------- |
-| **Router**            | `Qwen/Qwen3-30B-A3B-Instruct-2507`       | MoE with ~3B active params per token — fast/cheap on the hot path, accurate enough for one-word classification |
-| **Agent / Generator** | `meta-llama/Llama-3.3-70B-Instruct`      | Multi-step tool chaining and rich summarisation need a larger, more capable model |
+| Role                  | Model                               | Reason                                                                                                         |
+| --------------------- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| **Router**            | `Qwen/Qwen3-30B-A3B-Instruct-2507`  | MoE with ~3B active params per token — fast/cheap on the hot path, accurate enough for one-word classification |
+| **Agent / Generator** | `meta-llama/Llama-3.3-70B-Instruct` | Multi-step tool chaining and rich summarisation need a larger, more capable model                              |
 
 Using a small model for routing keeps latency and cost low on the hot path, while the heavier model handles complex reasoning.
 
@@ -243,14 +243,14 @@ router          ← classifies: structured | unstructured | out-of-scope
 
 ## Environment Variables
 
-| Variable          | Default                                  | Description                           |
-| ----------------- | ---------------------------------------- | ------------------------------------- |
-| `NEBIUS_API_KEY`  | _(required)_                             | Nebius Token Factory API key          |
-| `ROUTER_MODEL`    | `Qwen/Qwen3-30B-A3B-Instruct-2507`       | Model for query routing               |
-| `AGENT_MODEL`     | `meta-llama/Llama-3.3-70B-Instruct`      | Model for agent reasoning             |
-| `MAX_ITERATIONS`  | `12`                                     | Hard cap on agent loop iterations     |
-| `DATASET_PATH`    | `data/customer_support.parquet`          | Path to dataset file                  |
-| `CHECKPOINTER_DB` | `memory/checkpoints.db`                  | SQLite DB for conversation state      |
-| `PROFILE_DIR`     | `memory/profiles`                        | Directory for user profile JSON files |
-| `MCP_PORT`        | `8000`                                   | Port for the FastMCP server           |
-| `MCP_SERVER_URL`  | `http://localhost:8000/mcp`              | URL the agent connects to with `--mcp` |
+| Variable          | Default                             | Description                            |
+| ----------------- | ----------------------------------- | -------------------------------------- |
+| `NEBIUS_API_KEY`  | _(required)_                        | Nebius Token Factory API key           |
+| `ROUTER_MODEL`    | `Qwen/Qwen3-30B-A3B-Instruct-2507`  | Model for query routing                |
+| `AGENT_MODEL`     | `meta-llama/Llama-3.3-70B-Instruct` | Model for agent reasoning              |
+| `MAX_ITERATIONS`  | `12`                                | Hard cap on agent loop iterations      |
+| `DATASET_PATH`    | `data/customer_support.parquet`     | Path to dataset file                   |
+| `CHECKPOINTER_DB` | `memory/checkpoints.db`             | SQLite DB for conversation state       |
+| `PROFILE_DIR`     | `memory/profiles`                   | Directory for user profile JSON files  |
+| `MCP_PORT`        | `8000`                              | Port for the FastMCP server            |
+| `MCP_SERVER_URL`  | `http://localhost:8000/mcp`         | URL the agent connects to with `--mcp` |
